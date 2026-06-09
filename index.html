@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI时代工具箱</title>
+    <link rel="stylesheet" href="src/styles/app.css?v=20260607-rail-readable" />
+  </head>
+  <body>
+    <div class="app-frame">
+      <aside class="rail">
+        <div class="window-brand">
+          <span class="brand-spark"></span>
+          <div>
+            <strong>AI时代工具箱</strong>
+            <small>环境检测与一键安装</small>
+          </div>
+        </div>
+
+        <nav class="rail-nav" aria-label="主导航">
+          <button class="rail-item active" data-view="env">
+            <span class="rail-icon">01</span>
+            <span>环境检测</span>
+          </button>
+          <button class="rail-item" data-view="launcher">
+            <span class="rail-icon">02</span>
+            <span>启动工具</span>
+          </button>
+          <button class="rail-item" data-view="api">
+            <span class="rail-icon">03</span>
+            <span>API 线路</span>
+          </button>
+          <button class="rail-item" data-view="account">
+            <span class="rail-icon">04</span>
+            <span>账户中心</span>
+          </button>
+          <button class="rail-item" data-view="update">
+            <span class="rail-icon">05</span>
+            <span>版本更新</span>
+          </button>
+        </nav>
+
+        <button class="rail-account" id="railAccount" type="button">
+          <div class="avatar">W</div>
+          <div>
+            <strong id="sidebarAccount">未登录</strong>
+            <small id="sidebarHint">登录后同步线路和余额</small>
+          </div>
+        </button>
+      </aside>
+
+      <main class="workspace">
+        <header class="titlebar">
+          <div>
+            <p class="eyebrow">Windows 桌面端环境管家</p>
+            <h1 id="pageTitle">环境检测</h1>
+          </div>
+          <div class="title-actions">
+            <span class="state-chip" id="globalStatus">等待检测</span>
+            <button class="quiet-button" id="openLogin">登录账号</button>
+            <button class="quiet-button danger" id="logoutButton" hidden>退出</button>
+          </div>
+        </header>
+
+        <section class="view active" id="view-env">
+          <div class="hero-card">
+            <div class="hero-copy">
+              <span class="step-label">第一步</span>
+              <h2>先检测电脑环境，缺什么就一键安装</h2>
+              <p>软件会按同一份环境清单检查 Node.js、npm、Git、Python、Claude Code、Codex 和 WebView2。桌面开发版先展示流程和状态，不会执行真实安装。</p>
+              <div class="hero-actions">
+                <button class="primary-button" id="runCheck" data-testid="run-check">开始检测</button>
+                <button class="secondary-button" id="autoRepair" data-testid="auto-repair" hidden>一键安装</button>
+                <button class="text-button" id="skipToLogin" hidden>环境通过后登录</button>
+              </div>
+            </div>
+            <div class="confidence-card">
+              <strong>当前准备度</strong>
+              <div class="score-ring"><span id="readyScore">0%</span></div>
+              <small>检测通过后可启用 Claude 线路</small>
+            </div>
+          </div>
+
+          <div class="check-panel" id="checkPanel" data-testid="env-check-panel"></div>
+
+          <div class="install-panel" id="installPanel" hidden>
+            <div class="install-head">
+              <div>
+                <strong id="installTitle">一键安装准备中</strong>
+                <span id="installSubtitle">按环境清单顺序处理缺失项</span>
+              </div>
+              <em id="installPercent">0%</em>
+            </div>
+            <div class="install-progress" aria-hidden="true">
+              <span id="installProgressBar"></span>
+            </div>
+            <div class="install-result-list" id="installResultList" aria-live="polite"></div>
+            <div class="install-log" id="installLog"></div>
+            <div class="diagnostics-row">
+              <button class="quiet-button" id="exportDiagnostics" type="button">导出诊断报告</button>
+              <span id="diagnosticsPath" hidden></span>
+            </div>
+            <div class="resume-row" id="resumePanel" hidden>
+              <div>
+                <strong>上次安装任务</strong>
+                <span id="resumeSummary">暂无可继续修复的任务</span>
+                <div class="resume-items" id="resumeItems" hidden></div>
+              </div>
+              <button class="quiet-button" id="resumeInstall" type="button" hidden>继续修复</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="view-launcher" data-testid="launcher-view">
+          <div class="section-head launcher-head">
+            <div>
+              <p class="eyebrow">工作区</p>
+              <h2>+ 启动 AI 工具</h2>
+              <p>像打开普通软件一样启动 AI 工具。线路和账号设置放在设置页里，不打扰启动动作。</p>
+            </div>
+            <button class="quiet-button" data-view-jump="api">选择线路</button>
+          </div>
+
+          <div class="tool-grid" id="toolGrid"></div>
+
+          <div class="next-strip">
+            <span id="launcherHint">未选择线路时，启动 Claude 会先带你去选择线路。</span>
+            <button class="text-button" data-view-jump="account">查看余额</button>
+          </div>
+        </section>
+
+        <section class="view" id="view-api" data-testid="api-view">
+          <div class="tabs settings-tabs">
+            <button>外观</button>
+            <button class="active" data-api-tab="claude">Claude</button>
+            <button data-api-tab="codex">Codex</button>
+          </div>
+
+          <div class="notice" id="customNotice" hidden>自定义线路入口已保留：下一版支持填写 API Key、BaseURL 和默认模型。</div>
+
+          <div class="line-grid" id="lineGrid"></div>
+
+          <button class="add-button" id="customLine">+</button>
+        </section>
+
+        <section class="view" id="view-account">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">账户中心</p>
+              <h2>余额、用量和线路状态一眼看清</h2>
+              <p>面向新手，只展示能帮助判断“还能不能稳定使用”的信息。</p>
+            </div>
+            <div class="account-actions">
+              <button class="quiet-button" id="refreshAccount">刷新数据</button>
+              <button class="quiet-button danger" id="accountLogout">退出登录</button>
+            </div>
+          </div>
+
+          <div class="account-banner" id="accountBanner">
+            <div>
+              <span id="accountStateLabel">未登录</span>
+              <strong id="accountUserName">登录后同步余额、套餐和默认线路</strong>
+            </div>
+            <button class="primary-button" id="accountLogin">立即登录</button>
+          </div>
+
+          <div class="metric-grid">
+            <article class="metric-card primary">
+              <span>账户余额</span>
+              <strong id="accountBalance">--</strong>
+              <button>充值</button>
+            </article>
+            <article class="metric-card">
+              <span>已用额度</span>
+              <strong id="accountUsed">--</strong>
+              <small>历史累计消耗</small>
+            </article>
+            <article class="metric-card">
+              <span>请求次数</span>
+              <strong id="accountRequests">--</strong>
+              <small>近 30 天累计</small>
+            </article>
+            <article class="metric-card">
+              <span>当前线路</span>
+              <strong id="accountLine">未启用</strong>
+              <small>Claude 使用线路</small>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="chart-card wide-chart">
+              <h3>近 30 天用量趋势</h3>
+              <div class="line-chart">
+                <i style="height: 18%"></i>
+                <i style="height: 38%"></i>
+                <i style="height: 76%"></i>
+                <i style="height: 88%"></i>
+                <i style="height: 66%"></i>
+                <i style="height: 44%"></i>
+                <i style="height: 28%"></i>
+              </div>
+            </article>
+            <article class="chart-card">
+              <h3>模型占比</h3>
+              <div class="donut"><strong>20</strong><span>总调用</span></div>
+              <div class="legend">
+                <span><i class="blue"></i>Claude Sonnet <b>19</b></span>
+                <span><i class="green"></i>其他 <b>1</b></span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="view-update">
+          <div class="update-panel">
+            <div class="update-icon">AI</div>
+            <h2>发现新版本</h2>
+            <p>当前 v0.1.0 -> v0.1.1，让线路启用、启动状态和新手提示更清楚。</p>
+            <div class="update-list">
+              <span>新增：启动台运行中状态</span>
+              <span>优化：新手线路选择提示</span>
+              <span>修复：登录后回到目标页面</span>
+            </div>
+            <div class="update-actions">
+              <button class="secondary-button">稍后提醒</button>
+              <button class="primary-button">前往下载</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-overlay" id="loginModal" data-testid="login-modal" hidden>
+      <div class="login-modal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+        <button class="modal-close" id="closeLogin" aria-label="关闭登录">×</button>
+        <div class="login-layout">
+          <div class="login-panel">
+            <span class="step-label">AI时代工具箱</span>
+            <h2 id="loginTitle">登录 AI时代工具箱</h2>
+            <p>统一管理 AI 工具的启动、升级、线路和账号状态。</p>
+
+            <div class="auth-tabs" role="tablist" aria-label="账号操作">
+              <button class="active" id="loginMode" type="button" data-auth-mode="login">登录</button>
+              <button id="registerMode" type="button" data-auth-mode="register">注册</button>
+            </div>
+
+            <div class="saved-account" id="savedAccount" hidden>
+              <div>
+                <span>已保存账号</span>
+                <strong id="savedAccountName">--</strong>
+              </div>
+              <button class="secondary-button" id="savedLogin" type="button">继续</button>
+            </div>
+
+            <label id="displayNameField" hidden>
+              <span>昵称</span>
+              <input id="registerDisplayName" type="text" autocomplete="name" placeholder="例如：小王" />
+            </label>
+            <label>
+              <span>手机号 / 邮箱</span>
+              <input id="loginName" type="text" autocomplete="username" placeholder="请输入账号" />
+            </label>
+            <label>
+              <span>密码</span>
+              <input id="loginPassword" type="password" autocomplete="current-password" placeholder="请输入密码" />
+            </label>
+            <label id="confirmPasswordField" hidden>
+              <span>确认密码</span>
+              <input id="registerConfirmPassword" type="password" autocomplete="new-password" placeholder="请再输入一次密码" />
+            </label>
+
+            <div class="login-options">
+              <label class="check-option">
+                <input id="rememberLogin" type="checkbox" checked />
+                <span>记住账号</span>
+              </label>
+              <button class="text-button" id="forgotPassword" type="button">忘记密码</button>
+            </div>
+            <label class="check-option terms-option" id="termsOption" hidden>
+              <input id="agreeTerms" type="checkbox" />
+              <span>我同意服务条款并创建测试账号</span>
+            </label>
+
+            <div class="form-error" id="loginError" hidden></div>
+            <button class="primary-button full" id="loginSubmit" data-testid="login-submit">登录并继续</button>
+            <button class="text-button center" id="demoLogin" type="button">使用测试账号体验</button>
+          </div>
+
+          <aside class="login-summary">
+            <span class="summary-kicker">化繁为简</span>
+            <strong>让 AI 小龙虾类软件工具更好用</strong>
+            <p>把复杂的启动、升级、线路和账号状态收进一个清晰入口，新手也能直接上手。</p>
+            <span>一键打开工具</span>
+            <span>一键升级版本</span>
+            <span>统一管理线路</span>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" hidden></div>
+    <script src="src/app/desktop-bridge.js?v=20260607-stage1"></script>
+    <script src="src/app/app.js?v=20260607-desktop-stage1"></script>
+  </body>
+</html>

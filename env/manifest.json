@@ -1,0 +1,704 @@
+{
+  "schemaVersion": "2026.06-env-install-plan.v1",
+  "version": "0.2.0-stage3",
+  "description": "AI工具箱桌面端同源环境清单。当前用于真实检测、dry-run 安装队列和后续真实安装规划；真实下载安装仍由 realInstallEnabled 控制，默认关闭。",
+  "defaultSource": "domestic",
+  "fallbackSource": "global",
+  "realInstallEnabled": true,
+  "installPolicy": {
+    "userChoiceRequired": false,
+    "sourceOrder": [
+      "domestic",
+      "global"
+    ],
+    "preferredInstallScope": "user",
+    "architecture": "x64",
+    "allowAdminPrompt": "only-when-required",
+    "requireDirectDownloadBeforeRealInstall": true,
+    "requireChecksumBeforeRealInstall": true,
+    "maxAttemptsPerSource": 1,
+    "resumeIncompleteRuns": true,
+    "logRetentionDays": 30
+  },
+  "defaults": {
+    "detectTimeoutMs": 12000,
+    "downloadTimeoutMs": 600000,
+    "installTimeoutMs": 900000,
+    "verifyTimeoutMs": 30000,
+    "cacheDir": "env/cache",
+    "logDir": "env/logs"
+  },
+  "items": [
+    {
+      "id": "webview2",
+      "name": "WebView2 Runtime",
+      "required": true,
+      "order": 10,
+      "purpose": "Windows 桌面壳渲染前端界面",
+      "minimumVersion": null,
+      "targetVersion": "149.0.4022.52",
+      "targetVersionRequiredBeforeRealInstall": true,
+      "architecture": "x64",
+      "installScope": "machine-or-bootstrapper",
+      "requiresAdmin": "installer-dependent",
+      "dependsOn": [],
+      "detect": {
+        "type": "registry",
+        "hint": "Microsoft Edge WebView2 Runtime",
+        "timeoutMs": 12000
+      },
+      "install": {
+        "domestic": {
+          "type": "download",
+          "source": "microsoft-edge-cdn",
+          "provenance": {
+            "referenceUrl": "https://raw.githubusercontent.com/microsoft/winget-pkgs/master/manifests/m/Microsoft/EdgeWebView2Runtime/149.0.4022.52/Microsoft.EdgeWebView2Runtime.installer.yaml",
+            "verifiedAt": "2026-06-08",
+            "verificationMethod": "Microsoft WinGet manifest x64 user installer URL, sha256, and silent switches"
+          },
+          "urlType": "direct",
+          "url": "https://developer.microsoft.com/microsoft-edge/webview2/",
+          "directUrl": "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/1fcec104-a146-420d-8694-62f5c50c4ebf/MicrosoftEdgeWebView2RuntimeInstallerX64.exe",
+          "fileName": "MicrosoftEdgeWebView2RuntimeInstallerX64.exe",
+          "checksum": {
+            "type": "sha256",
+            "value": "c79735d360e591476e43c8f0603feec8abd21fad891486f856f0fe9620ad47f9",
+            "requiredBeforeRealInstall": true
+          },
+          "installer": {
+            "type": "exe",
+            "args": [
+              "/silent",
+              "/install"
+            ],
+            "argsRequiredBeforeRealInstall": true
+          },
+          "timeoutMs": 900000
+        },
+        "global": {
+          "type": "download",
+          "source": "microsoft",
+          "provenance": {
+            "referenceUrl": "https://raw.githubusercontent.com/microsoft/winget-pkgs/master/manifests/m/Microsoft/EdgeWebView2Runtime/149.0.4022.52/Microsoft.EdgeWebView2Runtime.installer.yaml",
+            "verifiedAt": "2026-06-08",
+            "verificationMethod": "Microsoft WinGet manifest x64 machine installer URL, sha256, and silent switches"
+          },
+          "urlType": "direct",
+          "url": "https://developer.microsoft.com/microsoft-edge/webview2/",
+          "directUrl": "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/1fcec104-a146-420d-8694-62f5c50c4ebf/MicrosoftEdgeWebView2RuntimeInstallerX64.exe",
+          "fileName": "MicrosoftEdgeWebView2RuntimeInstallerX64.exe",
+          "checksum": {
+            "type": "sha256",
+            "value": "c79735d360e591476e43c8f0603feec8abd21fad891486f856f0fe9620ad47f9",
+            "requiredBeforeRealInstall": true
+          },
+          "installer": {
+            "type": "exe",
+            "args": [
+              "/silent",
+              "/install"
+            ],
+            "argsRequiredBeforeRealInstall": true
+          },
+          "timeoutMs": 900000
+        }
+      },
+      "verify": {
+        "type": "registry",
+        "hint": "WebView2 Runtime exists",
+        "timeoutMs": 30000
+      },
+      "recovery": {
+        "retryable": true,
+        "resume": true,
+        "preserveDownloadedFile": true,
+        "failureMessage": "WebView2 安装失败时保留日志，允许重新检测并继续修复。"
+      }
+    },
+    {
+      "id": "git",
+      "name": "Git",
+      "required": true,
+      "order": 20,
+      "purpose": "项目下载、版本记录和命令行协作",
+      "minimumVersion": "2.40.0",
+      "targetVersion": "2.54.0",
+      "targetVersionRequiredBeforeRealInstall": true,
+      "architecture": "x64",
+      "installScope": "user-preferred",
+      "requiresAdmin": "installer-dependent",
+      "dependsOn": [],
+      "detect": {
+        "command": "git --version",
+        "versionPattern": "git version (\\d+\\.\\d+\\.\\d+)",
+        "timeoutMs": 12000
+      },
+      "install": {
+        "domestic": {
+          "type": "download",
+          "source": "huaweicloud",
+          "provenance": {
+            "referenceUrl": "https://mirrors.huaweicloud.com/git-for-windows/v2.54.0.windows.1/",
+            "verifiedAt": "2026-06-08",
+            "verificationMethod": "huaweicloud mirror listing matched against official Git for Windows release filename and sha256"
+          },
+          "urlType": "direct",
+          "url": "https://mirrors.huaweicloud.com/git-for-windows/",
+          "directUrl": "https://mirrors.huaweicloud.com/git-for-windows/v2.54.0.windows.1/Git-2.54.0-64-bit.exe",
+          "fileName": "Git-2.54.0-64-bit.exe",
+          "checksum": {
+            "type": "sha256",
+            "value": "2b96e7854f0520f0f6b709c21041d9801b1be44d5e1a0d9fa621b2fbc40f1983",
+            "requiredBeforeRealInstall": true
+          },
+          "installer": {
+            "type": "exe",
+            "args": [
+              "/VERYSILENT",
+              "/NORESTART",
+              "/NOCANCEL",
+              "/SP-",
+              "/CLOSEAPPLICATIONS",
+              "/RESTARTAPPLICATIONS",
+              "/COMPONENTS=icons,ext\\reg\\shellhere,assoc,assoc_sh"
+            ],
+            "argsRequiredBeforeRealInstall": true
+          },
+          "timeoutMs": 900000
+        },
+        "global": {
+          "type": "download",
+          "source": "git-scm",
+          "provenance": {
+            "referenceUrl": "https://github.com/git-for-windows/git/releases/tag/v2.54.0.windows.1",
+            "verifiedAt": "2026-06-08",
+            "verificationMethod": "official Git for Windows GitHub release filename and sha256 table plus official silent install documentation"
+          },
+          "urlType": "direct",
+          "url": "https://git-scm.com/download/win",
+          "directUrl": "https://github.com/git-for-windows/git/releases/download/v2.54.0.windows.1/Git-2.54.0-64-bit.exe",
+          "fileName": "Git-2.54.0-64-bit.exe",
+          "checksum": {
+            "type": "sha256",
+            "value": "2b96e7854f0520f0f6b709c21041d9801b1be44d5e1a0d9fa621b2fbc40f1983",
+            "requiredBeforeRealInstall": true
+          },
+          "installer": {
+            "type": "exe",
+            "args": [
+              "/VERYSILENT",
+              "/NORESTART",
+              "/NOCANCEL",
+              "/SP-",
+              "/CLOSEAPPLICATIONS",
+              "/RESTARTAPPLICATIONS",
+              "/COMPONENTS=icons,ext\\reg\\shellhere,assoc,assoc_sh"
+            ],
+            "argsRequiredBeforeRealInstall": true
+          },
+          "timeoutMs": 900000
+        }
+      },
+      "verify": {
+        "commands": [
+          "git --version"
+        ],
+        "timeoutMs": 30000
+      },
+      "recovery": {
+        "retryable": true,
+        "resume": true,
+        "preserveDownloadedFile": true,
+        "failureMessage": "Git 安装失败时保留安装包和日志，下次只重试 Git。"
+      }
+    },
+    {
+      "id": "python",
+      "name": "Python",
+      "required": true,
+      "order": 30,
+      "purpose": "本地脚本、诊断工具和部分自动化能力",
+      "minimumVersion": "3.11.0",
+      "targetVersion": "3.13.13",
+      "targetVersionRequiredBeforeRealInstall": true,
+      "architecture": "x64",
+      "installScope": "user",
+      "requiresAdmin": false,
+      "dependsOn": [],
+      "detect": {
+        "commands": [
+          "python --version",
+          "py -3 --version"
+        ],
+        "command": "python --version",
+        "versionPattern": "Python (\\d+\\.\\d+\\.\\d+)",
+        "timeoutMs": 12000
+      },
+      "install": {
+        "domestic": {
+          "type": "download",
+          "source": "aliyun",
+          "provenance": {
+            "referenceUrl": "https://mirrors.aliyun.com/python-release/windows/",
+            "verifiedAt": "2026-06-08",
+            "verificationMethod": "aliyun mirror listing matched against official Python 3.13.13 Windows amd64 installer filename and sha256"
+          },
+          "urlType": "direct",
+          "url": "https://mirrors.aliyun.com/python-release/windows/",
+          "directUrl": "https://mirrors.aliyun.com/python-release/windows/python-3.13.13-amd64.exe",
+          "fileName": "python-3.13.13-amd64.exe",
+          "checksum": {
+            "type": "sha256",
+            "value": "3c9c81d80f91c002ced86d645422d81432c68c7d9b6b0e974768ca2e449a4d00",
+            "requiredBeforeRealInstall": true
+          },
+          "installer": {
+            "type": "exe",
+            "args": [
+              "/quiet",
+              "InstallAllUsers=0",
+              "PrependPath=1",
+              "Include_pip=1"
+            ],
+            "argsRequiredBeforeRealInstall": false
+          },
+          "timeoutMs": 900000
+        },
+        "global": {
+          "type": "download",
+          "source": "python.org",
+          "provenance": {
+            "referenceUrl": "https://www.python.org/downloads/release/python-31313/",
+            "verifiedAt": "2026-06-08",
+            "verificationMethod": "official Python release file table with Windows amd64 installer sha256 and documented unattended install options"
+          },
+          "urlType": "direct",
+          "url": "https://www.python.org/downloads/windows/",
+          "directUrl": "https://www.python.org/ftp/python/3.13.13/python-3.13.13-amd64.exe",
+          "fileName": "python-3.13.13-amd64.exe",
+          "checksum": {
+            "type": "sha256",
+            "value": "3c9c81d80f91c002ced86d645422d81432c68c7d9b6b0e974768ca2e449a4d00",
+            "requiredBeforeRealInstall": true
+          },
+          "installer": {
+            "type": "exe",
+            "args": [
+              "/quiet",
+              "InstallAllUsers=0",
+              "PrependPath=1",
+              "Include_pip=1"
+            ],
+            "argsRequiredBeforeRealInstall": false
+          },
+          "timeoutMs": 900000
+        }
+      },
+      "verify": {
+        "commands": [
+          "python --version",
+          "pip --version"
+        ],
+        "timeoutMs": 30000
+      },
+      "recovery": {
+        "retryable": true,
+        "resume": true,
+        "preserveDownloadedFile": true,
+        "failureMessage": "Python 安装失败时保留日志，并在下次检测 PATH 与 pip。"
+      }
+    },
+    {
+      "id": "node",
+      "name": "Node.js",
+      "required": true,
+      "order": 40,
+      "purpose": "运行 npm、Claude Code 和 Codex 所需基础环境",
+      "minimumVersion": "20.0.0",
+      "targetVersion": "24.16.0",
+      "targetVersionRequiredBeforeRealInstall": true,
+      "architecture": "x64",
+      "installScope": "user-preferred",
+      "requiresAdmin": "installer-dependent",
+      "dependsOn": [],
+      "detect": {
+        "command": "node --version",
+        "versionPattern": "v(\\d+\\.\\d+\\.\\d+)",
+        "timeoutMs": 12000
+      },
+      "install": {
+        "domestic": {
+          "type": "download",
+          "source": "npmmirror",
+          "provenance": {
+            "referenceUrl": "https://npmmirror.com/mirrors/node/v24.16.0/SHASUMS256.txt",
+            "verifiedAt": "2026-06-08",
+            "verificationMethod": "nodejs SHASUMS256.txt matched against pinned win-x64 MSI"
+          },
+          "urlType": "direct",
+          "url": "https://npmmirror.com/mirrors/node/",
+          "directUrl": "https://npmmirror.com/mirrors/node/v24.16.0/node-v24.16.0-x64.msi",
+          "fileName": "node-v24.16.0-x64.msi",
+          "checksum": {
+            "type": "sha256",
+            "value": "43749d78a28ff11a36cb279407bc13e79bcfb8670e7926e469018d31c2ec6453",
+            "requiredBeforeRealInstall": true
+          },
+          "installer": {
+            "type": "msi",
+            "args": [
+              "/qn",
+              "/norestart"
+            ],
+            "argsRequiredBeforeRealInstall": false
+          },
+          "timeoutMs": 900000
+        },
+        "global": {
+          "type": "download",
+          "source": "nodejs.org",
+          "provenance": {
+            "referenceUrl": "https://nodejs.org/dist/v24.16.0/SHASUMS256.txt",
+            "verifiedAt": "2026-06-08",
+            "verificationMethod": "nodejs SHASUMS256.txt matched against pinned win-x64 MSI"
+          },
+          "urlType": "direct",
+          "url": "https://nodejs.org/dist/",
+          "directUrl": "https://nodejs.org/dist/v24.16.0/node-v24.16.0-x64.msi",
+          "fileName": "node-v24.16.0-x64.msi",
+          "checksum": {
+            "type": "sha256",
+            "value": "43749d78a28ff11a36cb279407bc13e79bcfb8670e7926e469018d31c2ec6453",
+            "requiredBeforeRealInstall": true
+          },
+          "installer": {
+            "type": "msi",
+            "args": [
+              "/qn",
+              "/norestart"
+            ],
+            "argsRequiredBeforeRealInstall": false
+          },
+          "timeoutMs": 900000
+        }
+      },
+      "verify": {
+        "commands": [
+          "node --version",
+          "npm --version"
+        ],
+        "timeoutMs": 30000
+      },
+      "recovery": {
+        "retryable": true,
+        "resume": true,
+        "preserveDownloadedFile": true,
+        "failureMessage": "Node.js 安装失败时保留安装包和日志，并重新校验 node/npm/PATH。"
+      }
+    },
+    {
+      "id": "npm",
+      "name": "npm",
+      "required": true,
+      "order": 50,
+      "purpose": "安装 Claude Code、Codex 等命令行工具",
+      "minimumVersion": "10.0.0",
+      "targetVersion": null,
+      "targetVersionRequiredBeforeRealInstall": false,
+      "architecture": "x64",
+      "installScope": "bundled-with-node",
+      "requiresAdmin": false,
+      "dependsOn": [
+        "node"
+      ],
+      "detect": {
+        "command": "npm --version",
+        "versionPattern": "(\\d+\\.\\d+\\.\\d+)",
+        "timeoutMs": 12000
+      },
+      "install": {
+        "domestic": {
+          "type": "bundled-with-node",
+          "source": "node",
+          "provenance": {
+            "referenceUrl": "https://npmmirror.com/mirrors/node/v24.16.0/SHASUMS256.txt",
+            "verifiedAt": "2026-06-08",
+            "verificationMethod": "npm inherits the pinned Node.js MSI source; install success is verified with npm --version"
+          },
+          "timeoutMs": 30000
+        },
+        "global": {
+          "type": "bundled-with-node",
+          "source": "node",
+          "provenance": {
+            "referenceUrl": "https://nodejs.org/dist/v24.16.0/SHASUMS256.txt",
+            "verifiedAt": "2026-06-08",
+            "verificationMethod": "npm inherits the pinned Node.js MSI source; install success is verified with npm --version"
+          },
+          "timeoutMs": 30000
+        }
+      },
+      "verify": {
+        "commands": [
+          "npm --version",
+          "npm config get prefix"
+        ],
+        "timeoutMs": 30000
+      },
+      "recovery": {
+        "retryable": true,
+        "resume": false,
+        "preserveDownloadedFile": false,
+        "failureMessage": "npm 随 Node.js 安装；失败时回到 Node.js 和 PATH 修复。"
+      }
+    },
+    {
+      "id": "claude",
+      "name": "Claude Code",
+      "required": true,
+      "order": 60,
+      "purpose": "Claude 命令行工具",
+      "minimumVersion": null,
+      "targetVersion": "2.1.168",
+      "targetVersionRequiredBeforeRealInstall": true,
+      "architecture": "x64",
+      "installScope": "npm-global",
+      "requiresAdmin": false,
+      "dependsOn": [
+        "node",
+        "npm"
+      ],
+      "detect": {
+        "command": "claude --version",
+        "timeoutMs": 12000
+      },
+      "install": {
+        "domestic": {
+          "type": "npm",
+          "registry": "https://registry.npmmirror.com",
+          "package": "@anthropic-ai/claude-code",
+          "provenance": {
+            "referenceUrl": "https://registry.npmmirror.com/%40anthropic-ai%2Fclaude-code",
+            "verifiedAt": "2026-06-08",
+            "verificationMethod": "registry-packument dist-tags.latest + dist.integrity"
+          },
+          "packageVersion": "2.1.168",
+          "packageVersionRequiredBeforeRealInstall": true,
+          "commandTemplate": "npm install -g {package}@{version} --registry={registry}",
+          "timeoutMs": 600000,
+          "lockfileIntegrityRequiredBeforeRealInstall": true,
+          "integrity": "sha512-4NRDjZZJa8VbHm4emoZ87G3EEz2itIyKAmQgimWMmg9eaQwIewYA7lcgPEGfCfPd17bkzRrKOMA9puP3EFNMcA=="
+        },
+        "global": {
+          "type": "npm",
+          "registry": "https://registry.npmjs.org",
+          "package": "@anthropic-ai/claude-code",
+          "provenance": {
+            "referenceUrl": "https://registry.npmjs.org/%40anthropic-ai%2Fclaude-code",
+            "verifiedAt": "2026-06-08",
+            "verificationMethod": "registry-packument dist-tags.latest + dist.integrity"
+          },
+          "packageVersion": "2.1.168",
+          "packageVersionRequiredBeforeRealInstall": true,
+          "commandTemplate": "npm install -g {package}@{version} --registry={registry}",
+          "timeoutMs": 600000,
+          "lockfileIntegrityRequiredBeforeRealInstall": true,
+          "integrity": "sha512-4NRDjZZJa8VbHm4emoZ87G3EEz2itIyKAmQgimWMmg9eaQwIewYA7lcgPEGfCfPd17bkzRrKOMA9puP3EFNMcA=="
+        }
+      },
+      "verify": {
+        "commands": [
+          "claude --version"
+        ],
+        "timeoutMs": 30000
+      },
+      "recovery": {
+        "retryable": true,
+        "resume": false,
+        "preserveDownloadedFile": false,
+        "failureMessage": "Claude Code 安装失败时保留 npm 日志，下次只重试 Claude Code。"
+      }
+    },
+    {
+      "id": "codex",
+      "name": "Codex",
+      "required": true,
+      "order": 70,
+      "purpose": "Codex 命令行工具",
+      "minimumVersion": null,
+      "targetVersion": "0.137.0",
+      "targetVersionRequiredBeforeRealInstall": true,
+      "architecture": "x64",
+      "installScope": "npm-global",
+      "requiresAdmin": false,
+      "dependsOn": [
+        "node",
+        "npm"
+      ],
+      "detect": {
+        "command": "codex --version",
+        "timeoutMs": 12000
+      },
+      "install": {
+        "domestic": {
+          "type": "npm",
+          "registry": "https://registry.npmmirror.com",
+          "package": "@openai/codex",
+          "provenance": {
+            "referenceUrl": "https://registry.npmmirror.com/%40openai%2Fcodex",
+            "verifiedAt": "2026-06-08",
+            "verificationMethod": "registry-packument dist-tags.latest + dist.integrity"
+          },
+          "packageVersion": "0.137.0",
+          "packageVersionRequiredBeforeRealInstall": true,
+          "commandTemplate": "npm install -g {package}@{version} --registry={registry}",
+          "timeoutMs": 600000,
+          "lockfileIntegrityRequiredBeforeRealInstall": true,
+          "integrity": "sha512-1jUsCnzDBwv7Z4VFZajIlsz41fC18qg6d5qK4PEZhiUk0zJHS90/uGBA70aQPUJLTUZShvyKVAANjw6J/D9eYQ=="
+        },
+        "global": {
+          "type": "npm",
+          "registry": "https://registry.npmjs.org",
+          "package": "@openai/codex",
+          "provenance": {
+            "referenceUrl": "https://registry.npmjs.org/%40openai%2Fcodex",
+            "verifiedAt": "2026-06-08",
+            "verificationMethod": "registry-packument dist-tags.latest + dist.integrity"
+          },
+          "packageVersion": "0.137.0",
+          "packageVersionRequiredBeforeRealInstall": true,
+          "commandTemplate": "npm install -g {package}@{version} --registry={registry}",
+          "timeoutMs": 600000,
+          "lockfileIntegrityRequiredBeforeRealInstall": true,
+          "integrity": "sha512-1jUsCnzDBwv7Z4VFZajIlsz41fC18qg6d5qK4PEZhiUk0zJHS90/uGBA70aQPUJLTUZShvyKVAANjw6J/D9eYQ=="
+        }
+      },
+      "verify": {
+        "commands": [
+          "codex --version"
+        ],
+        "timeoutMs": 30000
+      },
+      "recovery": {
+        "retryable": true,
+        "resume": false,
+        "preserveDownloadedFile": false,
+        "failureMessage": "Codex 安装失败时保留 npm 日志，下次只重试 Codex。"
+      }
+    },
+    {
+      "id": "claude-desktop",
+      "name": "Claude Desktop / Claude Code Desktop",
+      "required": false,
+      "importance": "recommended",
+      "order": 80,
+      "purpose": "Claude GUI desktop app; the Code tab provides a graphical Claude Code experience.",
+      "minimumVersion": null,
+      "targetVersion": null,
+      "targetVersionRequiredBeforeRealInstall": false,
+      "architecture": "x64-or-arm64",
+      "installScope": "user",
+      "requiresAdmin": "installer-dependent",
+      "dependsOn": [],
+      "detect": {
+        "commands": [
+          "powershell -NoProfile -ExecutionPolicy Bypass -Command \"$paths=@((Join-Path $env:LOCALAPPDATA 'AnthropicClaude\\Claude.exe'), (Join-Path $env:LOCALAPPDATA 'Programs\\Claude\\Claude.exe'), (Join-Path $env:ProgramFiles 'Claude\\Claude.exe'), (Join-Path ${env:ProgramFiles(x86)} 'Claude\\Claude.exe')) | Where-Object { $_ -and (Test-Path -LiteralPath $_) }; if($paths){ $paths[0]; exit 0 }; exit 1\""
+        ],
+        "timeoutMs": 12000
+      },
+      "install": {
+        "domestic": {
+          "type": "manual",
+          "source": "official-download-page",
+          "provenance": {
+            "referenceUrl": "https://claude.ai/download",
+            "verifiedAt": "2026-06-09",
+            "verificationMethod": "official Claude Desktop download page; desktop installer URL/checksum/silent switches are not pinned, so AI Code Hub opens the official/manual path only"
+          },
+          "url": "https://claude.ai/download",
+          "notes": "Manual official download until a pinned Windows installer, checksum, and silent install contract are available."
+        },
+        "global": {
+          "type": "manual",
+          "source": "claude-code-desktop-docs",
+          "provenance": {
+            "referenceUrl": "https://code.claude.com/docs/en/desktop",
+            "verifiedAt": "2026-06-09",
+            "verificationMethod": "official Claude Code Desktop docs describe the desktop app and Code tab; use this as the fallback guidance page"
+          },
+          "url": "https://code.claude.com/docs/en/desktop",
+          "notes": "Open official Claude Code Desktop docs if the download page is unavailable."
+        }
+      },
+      "verify": {
+        "commands": [
+          "powershell -NoProfile -ExecutionPolicy Bypass -Command \"$paths=@((Join-Path $env:LOCALAPPDATA 'AnthropicClaude\\Claude.exe'), (Join-Path $env:LOCALAPPDATA 'Programs\\Claude\\Claude.exe'), (Join-Path $env:ProgramFiles 'Claude\\Claude.exe'), (Join-Path ${env:ProgramFiles(x86)} 'Claude\\Claude.exe')) | Where-Object { $_ -and (Test-Path -LiteralPath $_) }; if($paths){ $paths[0]; exit 0 }; exit 1\""
+        ],
+        "timeoutMs": 30000
+      },
+      "recovery": {
+        "retryable": true,
+        "resume": false,
+        "preserveDownloadedFile": false,
+        "failureMessage": "Claude Desktop is recommended and does not block login; install from the official page and re-check."
+      }
+    },
+    {
+      "id": "codex-desktop",
+      "name": "Codex Desktop App",
+      "required": false,
+      "importance": "recommended",
+      "order": 90,
+      "purpose": "Codex GUI desktop app for visual project, conversation, and task workflows.",
+      "minimumVersion": null,
+      "targetVersion": null,
+      "targetVersionRequiredBeforeRealInstall": false,
+      "architecture": "x64-or-arm64",
+      "installScope": "user-store-or-desktop",
+      "requiresAdmin": false,
+      "dependsOn": [],
+      "detect": {
+        "commands": [
+          "powershell -NoProfile -ExecutionPolicy Bypass -Command \"$packages=Get-AppxPackage -Name '*Codex*' -ErrorAction SilentlyContinue; if($packages){ $packages[0].Name; exit 0 }; $paths=@((Join-Path $env:LOCALAPPDATA 'Programs\\Codex\\Codex.exe'), (Join-Path $env:ProgramFiles 'Codex\\Codex.exe'), (Join-Path ${env:ProgramFiles(x86)} 'Codex\\Codex.exe')) | Where-Object { $_ -and (Test-Path -LiteralPath $_) }; if($paths){ $paths[0]; exit 0 }; exit 1\""
+        ],
+        "timeoutMs": 12000
+      },
+      "install": {
+        "domestic": {
+          "type": "manual",
+          "source": "official-codex-page",
+          "provenance": {
+            "referenceUrl": "https://openai.com/codex/",
+            "verifiedAt": "2026-06-09",
+            "verificationMethod": "official Codex product page; Windows desktop distribution may route through official store/app links, so AI Code Hub records official/manual entry until a pinned installer contract is available"
+          },
+          "url": "https://openai.com/codex/",
+          "notes": "Manual official page/store entry until a pinned Windows installer, checksum, and silent install contract are available."
+        },
+        "global": {
+          "type": "manual",
+          "source": "official-openai-codex-docs",
+          "provenance": {
+            "referenceUrl": "https://developers.openai.com/codex/",
+            "verifiedAt": "2026-06-09",
+            "verificationMethod": "official OpenAI Codex docs fallback for current setup guidance"
+          },
+          "url": "https://developers.openai.com/codex/",
+          "notes": "Open official Codex docs if the product page/store entry is unavailable."
+        }
+      },
+      "verify": {
+        "commands": [
+          "powershell -NoProfile -ExecutionPolicy Bypass -Command \"$packages=Get-AppxPackage -Name '*Codex*' -ErrorAction SilentlyContinue; if($packages){ $packages[0].Name; exit 0 }; $paths=@((Join-Path $env:LOCALAPPDATA 'Programs\\Codex\\Codex.exe'), (Join-Path $env:ProgramFiles 'Codex\\Codex.exe'), (Join-Path ${env:ProgramFiles(x86)} 'Codex\\Codex.exe')) | Where-Object { $_ -and (Test-Path -LiteralPath $_) }; if($paths){ $paths[0]; exit 0 }; exit 1\""
+        ],
+        "timeoutMs": 30000
+      },
+      "recovery": {
+        "retryable": true,
+        "resume": false,
+        "preserveDownloadedFile": false,
+        "failureMessage": "Codex Desktop is recommended and does not block login; install from the official OpenAI page/store entry and re-check."
+      }
+    }
+  ]
+}

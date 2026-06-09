@@ -1,0 +1,13 @@
+{
+  "$schema": "https://wails.io/schemas/config.v2.json",
+  "name": "aiAIgzx",
+  "outputfilename": "AI-Toolbox",
+  "frontend:install": "",
+  "frontend:build": "",
+  "frontend:dev:watcher": "",
+  "frontend:dev:serverUrl": "http://127.0.0.1:18777/frontend/dist/index.html",
+  "author": {
+    "name": "AI工具箱"
+  }
+}
+
